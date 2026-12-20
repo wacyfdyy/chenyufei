@@ -1,0 +1,576 @@
+:root {
+  --stage-bg: #231e1a;
+  --paper: #fbf8f1;
+  --paper-card: #fffdf8;
+  --paper-tint: #f4ede0;
+  --ink: #1e1915;
+  --ink-muted: #5f5448;
+  --border-outer: #9c2018;
+  --border-soft: #dfd3bf;
+  --seal-red: #b2221a;
+  --seal-red-soft: #fdf0ee;
+  --classic-gold: #8c5a12;
+  --classic-gold-soft: #fbf4e4;
+  --special-jade: #225c3e;
+  --special-jade-soft: #ecf6f0;
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "WenQuanYi Micro Hei", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--stage-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Top print utility bar (screen only) */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(26, 22, 19, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 245, 228, 0.1);
+}
+
+.toolbar-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toolbar-label {
+  color: #e6dac7;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.print-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 245, 228, 0.25);
+  background: var(--seal-red);
+  color: #fffdf8;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.print-btn:hover {
+  background: #961b14;
+}
+
+.print-btn:active {
+  transform: translateY(1px);
+}
+
+/* Menu stage & printed sheet */
+.menu-stage {
+  padding: 20px 20px 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-sheet {
+  width: 100%;
+  max-width: 1440px;
+  background: var(--paper);
+  padding: 14px;
+  border-radius: 6px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+.sheet-frame {
+  border: 2px solid var(--border-outer);
+  outline: 1px solid rgba(156, 32, 24, 0.35);
+  outline-offset: 4px;
+  padding: 18px;
+  background: var(--paper);
+}
+
+/* Three-column Cantonese menu architecture */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.48fr 0.97fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Cards */
+.menu-card {
+  background: var(--paper-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.col-left .menu-card {
+  flex: 1;
+  justify-content: center;
+}
+
+.center-card,
+.right-card {
+  flex: 1;
+}
+
+.center-card {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.right-card {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Section headers */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 11px;
+  position: relative;
+}
+
+.section-header h1,
+.section-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--seal-red);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-header h1::before,
+.section-header h1::after,
+.section-header h2::before,
+.section-header h2::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--seal-red));
+}
+
+.section-header h1::after,
+.section-header h2::after {
+  background: linear-gradient(270deg, transparent, var(--seal-red));
+}
+
+.section-header-major h1,
+.section-header-major h2 {
+  font-size: 26px;
+}
+
+.section-subtitle {
+  margin: 6px auto 0;
+  display: inline-block;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  background: var(--paper-tint);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 2px 12px;
+  letter-spacing: 0.03em;
+}
+
+.section-divider {
+  height: 1px;
+  margin: 14px 0;
+  background: linear-gradient(90deg, transparent, var(--border-soft) 15%, var(--border-soft) 85%, transparent);
+}
+
+/* Menu item rows with dotted leaders and aligned prices */
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-list-main {
+  gap: 6.5px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.item-name {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 78%;
+}
+
+.leader {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 1.5px dotted #cbbba3;
+  transform: translateY(-4px);
+}
+
+.item-price {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 44px;
+  text-align: right;
+}
+
+.item-price small {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 1px;
+}
+
+.item-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  background: var(--paper-tint);
+  padding: 0 6px;
+  border-radius: 3px;
+  line-height: 1.5;
+}
+
+/* Traditional Cantonese seal-style tags */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 1.5px 5.5px;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.tag-signature {
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
+  border: 1px solid rgba(178, 34, 26, 0.45);
+}
+
+.tag-classic {
+  color: var(--classic-gold);
+  background: var(--classic-gold-soft);
+  border: 1px solid rgba(140, 90, 18, 0.45);
+}
+
+.tag-special {
+  color: var(--special-jade);
+  background: var(--special-jade-soft);
+  border: 1px solid rgba(34, 92, 62, 0.45);
+}
+
+/* Dedicated grouping band for 鲜切牛肉米粉 */
+.noodle-band {
+  background: var(--paper-tint);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--seal-red);
+  border-radius: 4px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.noodle-kicker {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--seal-red);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  padding-right: 10px;
+  border-right: 1px solid var(--border-soft);
+}
+
+.noodle-item {
+  flex: 1;
+}
+
+.noodle-item .item-name {
+  font-weight: 700;
+}
+
+/* Consistent photo grids */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.photo-grid-2x2 {
+  flex: 0 0 auto;
+}
+
+.photo-grid-soup {
+  margin-top: 2px;
+}
+
+.photo-card {
+  margin: 0;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: #231e1a;
+  aspect-ratio: 4 / 3;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 8px 5px;
+  background: linear-gradient(to top, rgba(20, 15, 11, 0.86) 0%, rgba(20, 15, 11, 0.45) 60%, transparent 100%);
+  color: #fffaf0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Notice & Hotline box */
+.notice-box {
+  margin-top: auto;
+  background: var(--seal-red-soft);
+  border: 1px solid rgba(178, 34, 26, 0.32);
+  border-radius: 4px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.notice-tagline {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--seal-red);
+  letter-spacing: 0.06em;
+}
+
+.hotline-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(178, 34, 26, 0.3);
+  width: 100%;
+}
+
+.hotline-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.hotline-number {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--seal-red);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Responsive layout for tablets and phones */
+@media (max-width: 1080px) {
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .col-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .menu-stage {
+    padding: 10px;
+  }
+
+  .menu-sheet {
+    padding: 8px;
+  }
+
+  .sheet-frame {
+    padding: 12px;
+    outline-offset: 2px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .menu-card {
+    padding: 14px 14px;
+  }
+
+  .item-name {
+    font-size: 15.5px;
+  }
+
+  .item-price {
+    font-size: 17px;
+  }
+
+  .noodle-band {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .noodle-kicker {
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 4px;
+  }
+
+  .toolbar-label {
+    font-size: 12px;
+  }
+}
+
+/* Clean print output (A4 / A3 Landscape) */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .menu-stage {
+    padding: 0;
+  }
+
+  .menu-sheet {
+    max-width: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    background: var(--paper);
+  }
+
+  .sheet-frame {
+    padding: 12px;
+    outline-offset: 3px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1.05fr 1.48fr 0.97fr !important;
+    gap: 12px;
+  }
+
+  .col-center {
+    grid-column: auto !important;
+    order: 0 !important;
+  }
+
+  .menu-card {
+    padding: 12px 14px;
+  }
+
+  .section-header {
+    margin-bottom: 8px;
+  }
+
+  .section-header h1,
+  .section-header h2 {
+    font-size: 20px;
+  }
+
+  .item-list {
+    gap: 4.5px;
+  }
+
+  .item-name {
+    font-size: 13.5px;
+  }
+
+  .item-price {
+    font-size: 14.5px;
+  }
+
+  .photo-card figcaption {
+    font-size: 10.5px;
+    padding: 10px 6px 4px;
+  }
+}
