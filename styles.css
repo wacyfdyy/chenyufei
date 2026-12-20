@@ -1,19 +1,14 @@
 :root {
-  --stage-bg: #231e1a;
-  --paper: #fbf8f1;
-  --paper-card: #fffdf8;
-  --paper-tint: #f4ede0;
-  --ink: #1e1915;
-  --ink-muted: #5f5448;
-  --border-outer: #9c2018;
-  --border-soft: #dfd3bf;
-  --seal-red: #b2221a;
-  --seal-red-soft: #fdf0ee;
-  --classic-gold: #8c5a12;
-  --classic-gold-soft: #fbf4e4;
-  --special-jade: #225c3e;
-  --special-jade-soft: #ecf6f0;
-  --font-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "WenQuanYi Micro Hei", serif;
+  --ink: #24160c;
+  --ink-soft: #5c432b;
+  --vermilion: #b81d13;
+  --vermilion-deep: #8f140d;
+  --gold-line: rgba(173, 118, 42, 0.55);
+  --gold-accent: #c98a2b;
+  --panel-bg: rgba(255, 249, 235, 0.87);
+  --panel-warm: rgba(248, 231, 194, 0.78);
+  --font-brush: "Ma Shan Zheng", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "WenQuanYi Micro Hei", serif;
   --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
 }
 
@@ -27,91 +22,37 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--stage-bg);
+  width: 100%;
+  height: 100%;
+  background: #e9c983;
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Top print utility bar (screen only) */
-.toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(26, 22, 19, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(255, 245, 228, 0.1);
-}
-
-.toolbar-inner {
-  max-width: 1480px;
+/* Full-bleed 16:9 Cantonese menu poster */
+.poster {
+  width: 1920px;
+  height: 1080px;
   margin: 0 auto;
-  padding: 10px 24px;
+  background-image: url("images/cantonese-menu-bg.jpg");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 58px 70px 58px 70px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.toolbar-label {
-  color: #e6dac7;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
-
-.print-btn {
-  appearance: none;
-  border: 1px solid rgba(255, 245, 228, 0.25);
-  background: var(--seal-red);
-  color: #fffdf8;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 7px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  letter-spacing: 0.04em;
-  transition: background-color 0.15s ease, transform 0.1s ease;
-}
-
-.print-btn:hover {
-  background: #961b14;
-}
-
-.print-btn:active {
-  transform: translateY(1px);
-}
-
-/* Menu stage & printed sheet */
-.menu-stage {
-  padding: 20px 20px 32px;
-  display: flex;
+  align-items: stretch;
   justify-content: center;
+  overflow: hidden;
 }
 
-.menu-sheet {
+.poster-grid {
   width: 100%;
-  max-width: 1440px;
-  background: var(--paper);
-  padding: 14px;
-  border-radius: 6px;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
-}
-
-.sheet-frame {
-  border: 2px solid var(--border-outer);
-  outline: 1px solid rgba(156, 32, 24, 0.35);
-  outline-offset: 4px;
-  padding: 18px;
-  background: var(--paper);
-}
-
-/* Three-column Cantonese menu architecture */
-.menu-grid {
+  height: 100%;
   display: grid;
-  grid-template-columns: 1.05fr 1.48fr 0.97fr;
-  gap: 18px;
+  grid-template-columns: 545px 1fr 445px;
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -120,103 +61,107 @@ body {
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+  min-height: 0;
 }
 
-/* Cards */
-.menu-card {
-  background: var(--paper-card);
-  border: 1px solid var(--border-soft);
-  border-radius: 4px;
-  padding: 16px 20px;
+/* Translucent warm rice-paper panels letting the golden parchment glow through */
+.panel {
+  background: var(--panel-bg);
+  border: 1.5px solid var(--gold-line);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 251, 241, 0.72),
+    0 6px 20px rgba(82, 42, 10, 0.14);
+  padding: 18px 24px;
   display: flex;
   flex-direction: column;
 }
 
-.col-left .menu-card {
+.panel-left {
   flex: 1;
   justify-content: center;
+  padding: 16px 22px;
 }
 
-.center-card,
-.right-card {
+.panel-center {
   flex: 1;
-}
-
-.center-card {
   justify-content: space-between;
-  gap: 14px;
+  padding: 18px 30px 18px 30px;
 }
 
-.right-card {
+.panel-right {
+  flex: 1;
   justify-content: space-between;
-  gap: 14px;
+  padding: 18px 24px;
 }
 
-/* Section headers */
-.section-header {
+/* Calligraphic section headers */
+.block-header {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 11px;
-  position: relative;
+  margin-bottom: 10px;
 }
 
-.section-header h1,
-.section-header h2 {
+.block-header h1,
+.block-header h2 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-weight: 900;
-  color: var(--seal-red);
-  font-size: 24px;
-  line-height: 1.25;
-  letter-spacing: 0.14em;
+  color: var(--vermilion);
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: 0.16em;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  text-shadow: 0 1px 0 rgba(255, 250, 235, 0.9);
 }
 
-.section-header h1::before,
-.section-header h1::after,
-.section-header h2::before,
-.section-header h2::after {
+.block-header-lg h1,
+.block-header-lg h2 {
+  font-size: 35px;
+}
+
+.block-header h1::before,
+.block-header h1::after,
+.block-header h2::before,
+.block-header h2::after {
   content: "";
   display: inline-block;
-  width: 24px;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--seal-red));
+  width: 34px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent), var(--vermilion));
+  border-radius: 2px;
 }
 
-.section-header h1::after,
-.section-header h2::after {
-  background: linear-gradient(270deg, transparent, var(--seal-red));
+.block-header h1::after,
+.block-header h2::after {
+  background: linear-gradient(270deg, transparent, var(--gold-accent), var(--vermilion));
 }
 
-.section-header-major h1,
-.section-header-major h2 {
-  font-size: 26px;
+.set-banner {
+  margin: 6px 0 2px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #6d3a10;
+  background: linear-gradient(90deg, rgba(246, 224, 173, 0.35), rgba(246, 224, 173, 0.92), rgba(246, 224, 173, 0.35));
+  border-top: 1px solid rgba(186, 132, 54, 0.45);
+  border-bottom: 1px solid rgba(186, 132, 54, 0.45);
+  padding: 3px 22px;
+  letter-spacing: 0.04em;
 }
 
-.section-subtitle {
-  margin: 6px auto 0;
-  display: inline-block;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  background: var(--paper-tint);
-  border: 1px solid var(--border-soft);
-  border-radius: 999px;
-  padding: 2px 12px;
-  letter-spacing: 0.03em;
-}
-
-.section-divider {
+.gold-rule {
   height: 1px;
-  margin: 14px 0;
-  background: linear-gradient(90deg, transparent, var(--border-soft) 15%, var(--border-soft) 85%, transparent);
+  margin: 11px 0;
+  background: linear-gradient(90deg, transparent, rgba(180, 125, 45, 0.65) 18%, rgba(180, 125, 45, 0.65) 82%, transparent);
 }
 
-/* Menu item rows with dotted leaders and aligned prices */
-.item-list {
+/* Dish rows with crisp leaders & bold tabular prices */
+.dish-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -225,352 +170,294 @@ body {
   gap: 8px;
 }
 
-.item-list-main {
-  gap: 6.5px;
+.dish-list-main {
+  gap: 5.5px;
 }
 
-.menu-item {
+.dish-row {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  line-height: 1.45;
+  gap: 10px;
+  line-height: 1.38;
 }
 
-.item-name {
-  font-size: 16.5px;
-  font-weight: 500;
+.dish-name {
+  font-family: var(--font-serif);
+  font-size: 20.5px;
+  font-weight: 700;
   color: var(--ink);
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
   flex-shrink: 0;
-  max-width: 78%;
+  letter-spacing: 0.02em;
 }
 
-.leader {
+.dots {
   flex: 1;
-  min-width: 14px;
-  border-bottom: 1.5px dotted #cbbba3;
-  transform: translateY(-4px);
+  min-width: 16px;
+  border-bottom: 2px dotted rgba(162, 118, 58, 0.55);
+  transform: translateY(-5px);
 }
 
-.item-price {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
+.dish-price {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--vermilion-deep);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
-  min-width: 44px;
+  min-width: 56px;
   text-align: right;
 }
 
-.item-price small {
+.dish-price small {
   font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
   margin-left: 1px;
 }
 
-.item-note {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-muted);
-  background: var(--paper-tint);
-  padding: 0 6px;
-  border-radius: 3px;
-  line-height: 1.5;
+.dish-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b451c;
+  background: rgba(236, 206, 145, 0.65);
+  border: 1px solid rgba(186, 134, 58, 0.45);
+  padding: 1px 7px;
+  border-radius: 4px;
+  line-height: 1.35;
 }
 
-/* Traditional Cantonese seal-style tags */
-.tag {
+/* Traditional Cantonese stamp seals (招牌 / 经典 / 特色) */
+.seal {
   display: inline-block;
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.25;
-  padding: 1.5px 5.5px;
-  border-radius: 3px;
-  letter-spacing: 0.06em;
-  vertical-align: middle;
-}
-
-.tag-signature {
-  color: var(--seal-red);
-  background: var(--seal-red-soft);
-  border: 1px solid rgba(178, 34, 26, 0.45);
-}
-
-.tag-classic {
-  color: var(--classic-gold);
-  background: var(--classic-gold-soft);
-  border: 1px solid rgba(140, 90, 18, 0.45);
-}
-
-.tag-special {
-  color: var(--special-jade);
-  background: var(--special-jade-soft);
-  border: 1px solid rgba(34, 92, 62, 0.45);
-}
-
-/* Dedicated grouping band for 鲜切牛肉米粉 */
-.noodle-band {
-  background: var(--paper-tint);
-  border: 1px solid var(--border-soft);
-  border-left: 4px solid var(--seal-red);
+  padding: 2px 7px;
   border-radius: 4px;
-  padding: 10px 14px;
+  letter-spacing: 0.08em;
+}
+
+.seal-sig {
+  color: #fffaf0;
+  background: linear-gradient(180deg, #cf261b 0%, #a5180f 100%);
+  box-shadow: 0 1px 2px rgba(130, 20, 12, 0.3);
+}
+
+.seal-classic {
+  color: #fffaf0;
+  background: linear-gradient(180deg, #b87b1e 0%, #8e5a10 100%);
+  box-shadow: 0 1px 2px rgba(110, 68, 10, 0.28);
+}
+
+.seal-special {
+  color: #fffaf0;
+  background: linear-gradient(180deg, #2d734a 0%, #1d5434 100%);
+  box-shadow: 0 1px 2px rgba(24, 72, 44, 0.28);
+}
+
+/* Dedicated highlight ribbon for 鲜切牛肉米粉 */
+.noodle-ribbon {
+  background: linear-gradient(90deg, rgba(184, 29, 19, 0.1), rgba(246, 224, 173, 0.65), rgba(184, 29, 19, 0.06));
+  border: 1.5px solid rgba(184, 29, 19, 0.45);
+  border-left: 6px solid var(--vermilion);
+  border-radius: 7px;
+  padding: 9px 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.noodle-kicker {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--seal-red);
+.noodle-badge {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 900;
+  color: #fffaf0;
+  background: var(--vermilion);
+  padding: 3px 10px;
+  border-radius: 4px;
   letter-spacing: 0.1em;
   white-space: nowrap;
-  padding-right: 10px;
-  border-right: 1px solid var(--border-soft);
 }
 
-.noodle-item {
+.noodle-row {
   flex: 1;
 }
 
-.noodle-item .item-name {
-  font-weight: 700;
-}
-
-/* Consistent photo grids */
-.photo-grid {
+/* Prominent, appetizing food photo grids */
+.photo-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 12px;
+}
+
+.photo-row-hero .photo-frame {
+  height: 204px;
 }
 
 .photo-grid-2x2 {
-  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
 }
 
-.photo-grid-soup {
-  margin-top: 2px;
+.photo-grid-2x2 .photo-frame {
+  height: 178px;
 }
 
-.photo-card {
+.photo-row-soup .photo-frame {
+  height: 148px;
+}
+
+.photo-frame {
   margin: 0;
   position: relative;
-  border-radius: 4px;
+  border-radius: 9px;
   overflow: hidden;
-  border: 1px solid var(--border-soft);
-  background: #231e1a;
-  aspect-ratio: 4 / 3;
+  border: 2.5px solid #fff8e8;
+  outline: 1.5px solid rgba(168, 108, 34, 0.65);
+  box-shadow: 0 5px 14px rgba(72, 34, 6, 0.24);
+  background: #2b1a0f;
 }
 
-.photo-card img {
+.photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.photo-card figcaption {
+.photo-frame figcaption {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 16px 8px 5px;
-  background: linear-gradient(to top, rgba(20, 15, 11, 0.86) 0%, rgba(20, 15, 11, 0.45) 60%, transparent 100%);
-  color: #fffaf0;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-align: center;
-  line-height: 1.25;
-}
-
-/* Notice & Hotline box */
-.notice-box {
-  margin-top: auto;
-  background: var(--seal-red-soft);
-  border: 1px solid rgba(178, 34, 26, 0.32);
-  border-radius: 4px;
-  padding: 12px 14px;
-  text-align: center;
-}
-
-.notice-tagline {
-  margin: 0 0 8px;
-  font-family: var(--font-display);
+  padding: 20px 8px 6px;
+  background: linear-gradient(to top, rgba(32, 14, 4, 0.88) 0%, rgba(32, 14, 4, 0.52) 55%, transparent 100%);
+  color: #fff8e8;
+  font-family: var(--font-serif);
   font-size: 15px;
   font-weight: 700;
-  color: var(--seal-red);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
-.hotline-row {
-  display: inline-flex;
+/* Rich vermilion-and-gold hotline plaque */
+.hotline-plaque {
+  background: linear-gradient(135deg, #a81910 0%, #c42318 52%, #94130b 100%);
+  border: 2px solid #e6b85c;
+  border-radius: 9px;
+  padding: 13px 16px;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 173, 0.35),
+    0 5px 14px rgba(105, 18, 10, 0.28);
+}
+
+.tagline {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffefc8;
+  letter-spacing: 0.08em;
+}
+
+.hotline-line {
+  display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(178, 34, 26, 0.3);
-  width: 100%;
+  gap: 10px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(255, 224, 152, 0.45);
 }
 
 .hotline-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffe2a4;
+  letter-spacing: 0.06em;
 }
 
-.hotline-number {
-  font-family: var(--font-display);
-  font-size: 20px;
+.hotline-num {
+  font-family: var(--font-serif);
+  font-size: 25px;
   font-weight: 900;
-  color: var(--seal-red);
+  color: #ffffff;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(60, 8, 4, 0.55);
 }
 
-/* Responsive layout for tablets and phones */
-@media (max-width: 1080px) {
-  .menu-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .col-center {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-}
-
-@media (max-width: 680px) {
-  .menu-stage {
-    padding: 10px;
-  }
-
-  .menu-sheet {
-    padding: 8px;
-  }
-
-  .sheet-frame {
-    padding: 12px;
-    outline-offset: 2px;
-  }
-
-  .menu-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .menu-card {
-    padding: 14px 14px;
-  }
-
-  .item-name {
-    font-size: 15.5px;
-  }
-
-  .item-price {
-    font-size: 17px;
-  }
-
-  .noodle-band {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .noodle-kicker {
-    border-right: none;
-    border-bottom: 1px solid var(--border-soft);
-    padding-right: 0;
-    padding-bottom: 4px;
-  }
-
-  .toolbar-label {
-    font-size: 12px;
-  }
-}
-
-/* Clean print output (A4 / A3 Landscape) */
+/* Print-ready single-page exact landscape PDF */
 @page {
-  size: A4 landscape;
-  margin: 8mm;
+  size: 1920px 1080px;
+  margin: 0;
 }
 
 @media print {
   html,
   body {
-    background: #ffffff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  .menu-stage {
+    width: 1920px;
+    height: 1080px;
+    margin: 0;
     padding: 0;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-  .menu-sheet {
-    max-width: none;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    background: var(--paper);
+  .poster {
+    width: 1920px;
+    height: 1080px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
+
+/* Graceful scaling when opened directly in a normal desktop or phone browser */
+@media screen and (max-width: 1920px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+}
+
+@media screen and (max-width: 1180px) {
+  html,
+  body {
+    height: auto;
   }
 
-  .sheet-frame {
-    padding: 12px;
-    outline-offset: 3px;
+  .poster {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+    background-size: cover;
+    overflow: visible;
   }
 
-  .menu-grid {
-    grid-template-columns: 1.05fr 1.48fr 0.97fr !important;
-    gap: 12px;
+  .poster-grid {
+    grid-template-columns: 1fr;
+    height: auto;
   }
 
   .col-center {
-    grid-column: auto !important;
-    order: 0 !important;
+    order: -1;
   }
 
-  .menu-card {
-    padding: 12px 14px;
-  }
-
-  .section-header {
-    margin-bottom: 8px;
-  }
-
-  .section-header h1,
-  .section-header h2 {
-    font-size: 20px;
-  }
-
-  .item-list {
-    gap: 4.5px;
-  }
-
-  .item-name {
-    font-size: 13.5px;
-  }
-
-  .item-price {
-    font-size: 14.5px;
-  }
-
-  .photo-card figcaption {
-    font-size: 10.5px;
-    padding: 10px 6px 4px;
+  .photo-row-hero .photo-frame,
+  .photo-grid-2x2 .photo-frame,
+  .photo-row-soup .photo-frame {
+    height: 170px;
   }
 }
